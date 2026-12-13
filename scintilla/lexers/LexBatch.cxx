@@ -4,6 +4,7 @@
 
 #include <cassert>
 #include <cstring>
+#include <cstdlib>
 
 #include <string>
 #include <string_view>
@@ -241,14 +242,14 @@ public:
 					tokensSet.insert(m);
 					break;
 				}
-				m = strtol(p, &p, 0); // oct and hex are allowed
+				m = std::strtol(p, &p, 0); // oct and hex are allowed
 				if (m <= 0) {
 					break;
 				}
 				if (*p == '-') {
 					// m-n
 					p++;
-					n = strtol(p, &p, 0);
+					n = std::strtol(p, &p, 0);
 					if (n <= 0) {
 						break;
 					}
